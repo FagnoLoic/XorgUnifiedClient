@@ -1,0 +1,31 @@
+[project]
+name = "xorg-keyboard-sender-sub-client"
+version = "0.1.0"
+description = "Sub-client emetteur clavier — hotkey + popup texte"
+requires-python = ">=3.12"
+dependencies = [
+    "xorg-client-sdk",
+    "pynput>=1.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.25",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/xorg_keyboard_sender_sub_client"]
+
+[tool.uv.sources]
+xorg-client-sdk = { path = "../../../shared/XorgClientSDK", editable = true }
+xorg-core-models = { path = "../../../shared/XorgCoreModels", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+asyncio_mode = "auto"

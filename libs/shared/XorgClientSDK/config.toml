@@ -1,0 +1,11 @@
+[registry]
+url = "http://localhost:8001"
+
+[bus_input]
+url = "http://localhost:8002"
+
+[auth]
+url = "http://localhost:8006"
+
+[callback]
+port_base = 9000

@@ -1,0 +1,18 @@
+[client]
+id = "unified-client-1"
+
+[auth]
+url = "http://localhost:8006"
+
+[bus_input]
+url = "http://localhost:8002"
+
+[registry]
+url = "http://localhost:8001"
+
+[callback]
+port_base = 9000
+
+[audio]
+mode = "PUSH_TO_TALK"
+cache_dir = "cache/audio"

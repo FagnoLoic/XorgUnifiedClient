@@ -1,0 +1,31 @@
+[project]
+name = "xorg-keyboard-interpretor-sub-client"
+version = "0.1.0"
+description = "Sub-client interpreteur clavier — simulation de frappes"
+requires-python = ">=3.12"
+dependencies = [
+    "xorg-client-sdk",
+    "pyautogui>=0.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.25",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/xorg_keyboard_interpretor_sub_client"]
+
+[tool.uv.sources]
+xorg-client-sdk = { path = "../../../shared/XorgClientSDK", editable = true }
+xorg-core-models = { path = "../../../shared/XorgCoreModels", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+asyncio_mode = "auto"
